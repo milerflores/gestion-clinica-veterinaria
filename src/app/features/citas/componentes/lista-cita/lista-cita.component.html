@@ -1,0 +1,72 @@
+<div class="d-flex gap-3 mb-3 flex-wrap">
+  <select
+    class="form-select"
+    style="max-width: 200px"
+    [(ngModel)]="filtroEstado"
+    (ngModelChange)="filtrar()"
+  >
+    <option value="">Todos los estados</option>
+    <option *ngFor="let e of estadoOpciones" [value]="e">{{ e }}</option>
+  </select>
+
+  <select
+    class="form-select"
+    style="max-width: 220px"
+    [(ngModel)]="filtroVet"
+    (ngModelChange)="filtrar()"
+  >
+    <option value="">Todos los veterinarios</option>
+    <option *ngFor="let v of veterinarios" [value]="v.id">
+      {{ v.getMostrarNombre() }}
+    </option>
+  </select>
+
+  <button class="btn btn-outline-secondary btn-sm" (click)="limpiarFiltros()">
+    Limpiar filtros
+  </button>
+</div>
+
+<div class="text-center py-4 text-muted" *ngIf="citasFiltradas.length === 0">
+  <div style="font-size: 40px"></div>
+  <p class="mt-2">No se encontraron citas</p>
+</div>
+
+<div class="table-responsive" *ngIf="citasFiltradas.length > 0">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+      <tr>
+        <th style="font-size: 12px">FECHA</th>
+        <th style="font-size: 12px">HORA</th>
+        <th style="font-size: 12px">MASCOTA</th>
+        <th style="font-size: 12px">PROPIETARIO</th>
+        <th style="font-size: 12px">TIPO</th>
+        <th style="font-size: 12px">VETERINARIO</th>
+        <th style="font-size: 12px">ESTADO</th>
+        <th style="font-size: 12px">ACCIONES</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cita of citasFiltradas" [appResaltarPronto]="cita">
+        <td>{{ cita.fecha | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ cita.hora }}</td>
+        <td>{{ getNombreMascota(cita.mascotaId) }}</td>
+        <td>{{ getNombrePropietario(cita.propietarioId) }}</td>
+        <td>{{ cita.tipo }}</td>
+        <td>{{ getNombreVeterinario(cita.veterinarioId) }}</td>
+        <td>
+          <app-badge [texto]="cita.estado | citaEstado" [tipo]="getBadgeTipo(cita.estado)" />
+        </td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn btn-outline-primary btn-sm" (click)="editar.emit(cita)">
+              Editar
+            </button>
+            <button class="btn btn-outline-danger btn-sm" (click)="eliminar.emit(cita.id)">
+              Eliminar
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

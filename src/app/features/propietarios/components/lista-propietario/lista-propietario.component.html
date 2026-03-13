@@ -1,0 +1,21 @@
+<div class="mb-3">
+  <input
+    type="text"
+    class="form-control"
+    placeholder="Buscar por nombre, DNI o email..."
+    [(ngModel)]="termino"
+    (ngModelChange)="onBuscar()"
+  />
+</div>
+
+<div class="text-center py-4 text-muted" *ngIf="propietariosFiltrados.length === 0">
+  <p class="mt-2 fw-bold text-primary">No se encontraron propietarios</p>
+</div>
+
+<app-tarjeta-propietario
+  *ngFor="let p of propietariosFiltrados"
+  [propietario]="p"
+  (seleccionado)="seleccionado.emit($event)"
+  (editar)="editar.emit($event)"
+  (eliminar)="eliminar.emit($event)"
+/>

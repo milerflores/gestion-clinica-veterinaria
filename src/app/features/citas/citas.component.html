@@ -1,0 +1,61 @@
+<div class="page-content">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold mb-1">Citas</h4>
+      <p class="text-muted mb-0" style="font-size: 14px">{{ citas.length }} citas registradas</p>
+    </div>
+    <div class="d-flex gap-2" *ngIf="vista !== 'formulario'">
+      <div class="btn-group">
+        <button
+          class="btn btn-sm"
+          style="background-color: #1565c0"
+          [class.btn-success]="vista === 'lista'"
+          [class.btn-outline-success]="vista !== 'lista'"
+          (click)="setVista('lista')"
+        >
+          Lista
+        </button>
+        <button
+          class="btn btn-sm"
+          [class.btn-primary]="vista === 'calendario'"
+          [class.btn-outline-primary]="vista !== 'calendario'"
+          (click)="setVista('calendario')"
+        >
+          Calendario
+        </button>
+      </div>
+
+      <button class="btn text-white" style="background-color: #1565c0" (click)="onNueva()">
+        Nueva cita
+      </button>
+    </div>
+  </div>
+
+  <app-lista-cita
+    *ngIf="vista === 'lista'"
+    [citas]="citas"
+    [mascotas]="mascotas"
+    [propietarios]="propietarios"
+    [veterinarios]="veterinarios"
+    (editar)="onEditar($event)"
+    (eliminar)="onEliminar($event)"
+  />
+
+  <app-calendario-cita *ngIf="vista === 'calendario'" [citas]="citas" />
+
+  <app-form-cita
+    *ngIf="vista === 'formulario'"
+    [cita]="citaEditar"
+    [mascotas]="mascotas"
+    [veterinarios]="veterinarios"
+    (guardado)="onGuardar($event)"
+    (cancelado)="onCancelar()"
+  />
+
+  <app-confirm-dialog
+    [visible]="mostrarConfirm"
+    mensaje="¿Estás seguro de eliminar esta cita?"
+    (confirmado)="onConfirmarEliminar()"
+    (cancelado)="mostrarConfirm = false"
+  />
+</div>

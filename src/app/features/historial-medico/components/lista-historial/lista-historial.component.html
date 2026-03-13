@@ -1,0 +1,77 @@
+<div class="d-flex gap-3 mb-3 flex-wrap">
+  <input
+    type="text"
+    class="form-control"
+    style="max-width: 280px"
+    placeholder="Buscar por diagnóstico..."
+    [(ngModel)]="terminoBusqueda"
+    (ngModelChange)="filtrar()"
+  />
+
+  <select
+    class="form-select"
+    style="max-width: 200px"
+    [(ngModel)]="filtroMascota"
+    (ngModelChange)="filtrar()"
+  >
+    <option value="">Todas las mascotas</option>
+    <option *ngFor="let m of mascotas" [value]="m.id">
+      {{ m.nombre }}
+    </option>
+  </select>
+
+  <button class="btn btn-outline-secondary btn-sm" (click)="limpiarFiltros()">Limpiar</button>
+</div>
+
+<div class="text-center py-4 text-muted" *ngIf="registrosFiltrados.length === 0">
+  <div style="font-size: 40px"></div>
+  <p class="mt-2">No se encontraron registros</p>
+</div>
+
+<div class="table-responsive" *ngIf="registrosFiltrados.length > 0">
+  <table class="table table-hover align-middle mb-0">
+    <thead class="table-light">
+      <tr>
+        <th style="font-size: 12px">FECHA</th>
+        <th style="font-size: 12px">MASCOTA</th>
+        <th style="font-size: 12px">DIAGNÓSTICO</th>
+        <th style="font-size: 12px">VETERINARIO</th>
+        <th style="font-size: 12px">SEGUIMIENTO</th>
+        <th style="font-size: 12px">ACCIONES</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let r of registrosFiltrados">
+        <td>{{ r.fecha | date: 'dd/MM/yyyy' }}</td>
+        <td>{{ getNombreMascota(r.mascotaId) }}</td>
+        <td>
+          <p class="fw-600 mb-0" style="font-size: 13px">
+            {{ r.diagnostico }}
+          </p>
+          <p class="text-muted mb-0" style="font-size: 12px">
+            {{ r.tratamiento | slice: 0 : 50 }}
+            {{ r.tratamiento.length > 50 ? '...' : '' }}
+          </p>
+        </td>
+        <td>{{ getNombreVeterinario(r.veterinarioId) }}</td>
+        <td>
+          <app-badge
+            *ngIf="r.fechaSeguimiento"
+            [texto]="r.tieneSeguimientoPendiente() ? 'Pendiente' : 'Completado'"
+            [tipo]="r.tieneSeguimientoPendiente() ? 'warning' : 'success'"
+          />
+          <span *ngIf="!r.fechaSeguimiento" class="text-muted" style="font-size: 12px"> — </span>
+        </td>
+        <td>
+          <div class="d-flex gap-1">
+            <button class="btn btn-outline-primary btn-sm" (click)="ver.emit(r)">Ver</button>
+            <button class="btn btn-outline-primary btn-sm" (click)="editar.emit(r)">Editar</button>
+            <button class="btn btn-outline-danger btn-sm" (click)="eliminar.emit(r.id)">
+              Eliminar
+            </button>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

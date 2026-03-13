@@ -1,0 +1,74 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <h5 class="fw-bold mb-4">
+      {{ propietario ? 'Editar propietario' : 'Nuevo propietario' }}
+    </h5>
+
+    <div class="alert alert-danger py-2" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Nombres <span class="text-danger">*</span>
+        </label>
+        <input type="text" class="form-control" placeholder="Carlos" [(ngModel)]="nombres" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Apellidos <span class="text-danger">*</span>
+        </label>
+        <input type="text" class="form-control" placeholder="Torres" [(ngModel)]="apellidos" />
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          DNI <span class="text-danger">*</span>
+        </label>
+        <input type="text" class="form-control" placeholder="45123789" [(ngModel)]="dni" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Teléfono </label>
+        <input type="text" class="form-control" placeholder="987654321" [(ngModel)]="telefono" />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-500" style="font-size: 13px">
+        Email <span class="text-danger">*</span>
+      </label>
+      <input
+        type="email"
+        class="form-control"
+        placeholder="correo@ejemplo.com"
+        [(ngModel)]="email"
+      />
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-8">
+        <label class="form-label fw-500" style="font-size: 13px"> Dirección </label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Jr. Sal y Rosas 789"
+          [(ngModel)]="direccion"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-500" style="font-size: 13px"> Ciudad </label>
+        <input type="text" class="form-control" placeholder="Lima" [(ngModel)]="ciudad" />
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+      <button class="btn text-light" style="background-color: #1565c0" (click)="onGuardar()">
+        {{ propietario ? 'Guardar cambios' : 'Registrar propietario' }}
+      </button>
+    </div>
+  </div>
+</div>

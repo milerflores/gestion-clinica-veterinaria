@@ -1,0 +1,115 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <h5 class="fw-bold mb-4">
+      {{ registro ? 'Editar registro' : 'Nuevo registro médico' }}
+    </h5>
+
+    <div class="alert alert-danger py-2" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Mascota <span class="text-danger">*</span>
+        </label>
+        <select class="form-select" [(ngModel)]="mascotaId">
+          <option value="">Seleccionar mascota...</option>
+          <option *ngFor="let m of mascotas" [value]="m.id">
+            {{ m.nombre }} ({{ m.especie }})
+          </option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Veterinario <span class="text-danger">*</span>
+        </label>
+        <select class="form-select" [(ngModel)]="veterinarioId">
+          <option value="">Seleccionar veterinario...</option>
+          <option *ngFor="let v of veterinarios" [value]="v.id">
+            {{ v.getMostrarNombre() }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Fecha <span class="text-danger">*</span>
+        </label>
+        <input type="date" class="form-control" [(ngModel)]="fecha" />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-500" style="font-size: 13px"> Peso (kg) </label>
+        <input
+          type="number"
+          class="form-control"
+          placeholder="28.5"
+          step="0.1"
+          [(ngModel)]="peso"
+        />
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-500" style="font-size: 13px"> Temperatura (°C) </label>
+        <input
+          type="number"
+          class="form-control"
+          placeholder="38.5"
+          step="0.1"
+          [(ngModel)]="temperatura"
+        />
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-500" style="font-size: 13px">
+        Diagnóstico <span class="text-danger">*</span>
+      </label>
+      <textarea
+        class="form-control"
+        rows="2"
+        placeholder="Diagnóstico del veterinario..."
+        [(ngModel)]="diagnostico"
+      >
+      </textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-500" style="font-size: 13px">
+        Tratamiento <span class="text-danger">*</span>
+      </label>
+      <textarea
+        class="form-control"
+        rows="2"
+        placeholder="Tratamiento indicado..."
+        [(ngModel)]="tratamiento"
+      >
+      </textarea>
+    </div>
+
+    <div class="row g-3 mb-4">
+      <div class="col-md-8">
+        <label class="form-label fw-500" style="font-size: 13px"> Notas adicionales </label>
+        <textarea
+          class="form-control"
+          rows="2"
+          placeholder="Observaciones opcionales..."
+          [(ngModel)]="notas"
+        >
+        </textarea>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label fw-500" style="font-size: 13px"> Fecha de seguimiento </label>
+        <input type="date" class="form-control" [(ngModel)]="fechaSeguimiento" />
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+      <button class="btn text-white" style="background-color: #1565c0" (click)="onGuardar()">
+        {{ registro ? 'Guardar cambios' : 'Guardar registro' }}
+      </button>
+    </div>
+  </div>
+</div>

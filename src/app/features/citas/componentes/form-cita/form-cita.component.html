@@ -1,0 +1,98 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <h5 class="fw-bold mb-4">
+      {{ cita ? 'Editar cita' : 'Nueva cita' }}
+    </h5>
+
+    <div class="alert alert-danger py-2" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Mascota <span class="text-danger">*</span>
+        </label>
+        <select class="form-select" [(ngModel)]="mascotaId">
+          <option value="">Seleccionar mascota...</option>
+          <option *ngFor="let m of mascotas" [value]="m.id">
+            {{ m.nombre }} ({{ m.especie }})
+          </option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Veterinario <span class="text-danger">*</span>
+        </label>
+        <select class="form-select" [(ngModel)]="veterinarioId">
+          <option value="">Seleccionar veterinario...</option>
+          <option *ngFor="let v of veterinarios" [value]="v.id">
+            {{ v.getMostrarNombre() }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Fecha <span class="text-danger">*</span>
+        </label>
+        <input type="date" class="form-control" [(ngModel)]="fecha" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Hora </label>
+        <select class="form-select" [(ngModel)]="hora">
+          <option *ngFor="let h of horasDisponibles" [value]="h">
+            {{ h }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Tipo de consulta </label>
+        <select class="form-select" [(ngModel)]="tipo">
+          <option *ngFor="let t of tipoOpciones" [value]="t">
+            {{ t }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Estado </label>
+        <select class="form-select" [(ngModel)]="estado">
+          <option *ngFor="let e of estadoOpciones" [value]="e">
+            {{ e }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label fw-500" style="font-size: 13px">
+        Motivo <span class="text-danger">*</span>
+      </label>
+      <textarea
+        class="form-control"
+        rows="2"
+        placeholder="Motivo de la consulta..."
+        [(ngModel)]="motivo"
+      >
+      </textarea>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-500" style="font-size: 13px"> Notas adicionales </label>
+      <textarea class="form-control" rows="2" placeholder="Notas opcionales..." [(ngModel)]="notas">
+      </textarea>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+      <button class="btn btn-primary" (click)="onGuardar()">
+        {{ cita ? 'Guardar cambios' : 'Agendar cita' }}
+      </button>
+    </div>
+  </div>
+</div>

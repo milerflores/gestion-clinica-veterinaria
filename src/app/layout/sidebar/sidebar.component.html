@@ -1,0 +1,39 @@
+<div class="d-flex flex-column vh-100 text-white sidebar-fixed">
+  <div class="p-3 border-bottom border-white border-opacity-25">
+    <h2 class="mb-0 fw-bold">Oasis Animal</h2>
+    <small class="opacity-75">Clínica Veterinaria</small>
+  </div>
+
+  <nav class="flex-grow-1 p-3">
+    <a
+      *ngFor="let item of menuItems"
+      [routerLink]="item.ruta"
+      routerLinkActive="active bg-white bg-opacity-25 rounded"
+      class="d-flex align-items-center gap-2 p-2 text-white text-decoration-none rounded mb-1 nav-link-item"
+    >
+      <span>{{ item.icono }}</span>
+      <span>{{ item.etiqueta }}</span>
+    </a>
+  </nav>
+
+  <div class="p-3 border-top border-white border-opacity-25">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <div
+        class="rounded-circle bg-light d-flex align-items-center justify-content-center fw-bold text-dark"
+        style="width: 36px; height: 36px; font-size: 13px"
+      >
+        {{ inicialesUsuario }}
+      </div>
+      <div>
+        <div class="fw-500" style="font-size: 13px">{{ nombreUsuario }}</div>
+        <div class="opacity-75" style="font-size: 11px">{{ rolUsuario }}</div>
+      </div>
+    </div>
+    <button
+      class="btn btn-sm w-100 text-white border border-white border-opacity-25 bg-white bg-opacity-10"
+      (click)="onCerrarSesion()"
+    >
+      Cerrar sesión
+    </button>
+  </div>
+</div>

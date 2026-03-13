@@ -1,0 +1,5 @@
+.sidebar-fixed {
+  width: 240px;
+  position: fixed;
+  background-color: #1565c0;
+}

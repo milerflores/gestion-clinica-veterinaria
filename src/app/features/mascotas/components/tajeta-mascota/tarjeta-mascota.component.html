@@ -1,0 +1,36 @@
+<div
+  class="card border-0 shadow-sm h-100"
+  style="background-color: #bae3d7; cursor: pointer; transition: transform 0.2s"
+  (click)="seleccionado.emit(mascota)"
+  (mouseenter)="hover = true"
+  (mouseleave)="hover = false"
+>
+  <div class="card-body text-center p-4">
+    <div style="font-size: 64px"><img [src]="getIconPath()" width="60" height="60" /></div>
+
+    <h6 class="fw-bold mb-1">{{ mascota.nombre }}</h6>
+    <p class="text-muted mb-2" style="font-size: 12px">
+      {{ mascota.raza }}
+    </p>
+
+    <p class="text-muted mb-3" style="font-size: 12px">
+      {{ mascota.fechaNacimiento | mascotaEdad }}
+    </p>
+
+    <app-badge
+      [texto]="mascota.activo ? 'Activo' : 'Inactivo'"
+      [tipo]="mascota.activo ? 'success' : 'secondary'"
+    />
+  </div>
+
+  <div
+    class="card-footer bg-transparent border-0 d-flex gap-2 justify-content-center pb-3"
+    (click)="$event.stopPropagation()"
+  >
+    <button class="btn btn-outline-primary btn-sm" (click)="verDetalle.emit(mascota)">Ver</button>
+    <button class="btn btn-outline-primary btn-sm" (click)="editar.emit(mascota)">Editar</button>
+    <button class="btn btn-outline-danger btn-sm" (click)="eliminar.emit(mascota.id)">
+      Eliminar
+    </button>
+  </div>
+</div>

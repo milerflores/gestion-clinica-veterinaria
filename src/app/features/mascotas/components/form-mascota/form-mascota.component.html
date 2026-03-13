@@ -1,0 +1,79 @@
+<div class="card border-0 shadow-sm">
+  <div class="card-body p-4">
+    <h5 class="fw-bold mb-4">
+      {{ mascota ? 'Editar mascota' : 'Nueva mascota' }}
+    </h5>
+
+    <div class="alert alert-danger py-2" *ngIf="error">
+      {{ error }}
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Nombre <span class="text-danger">*</span>
+        </label>
+        <input type="text" class="form-control" placeholder="Max" [(ngModel)]="nombre" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Especie <span class="text-danger">*</span>
+        </label>
+        <select class="form-select" [(ngModel)]="especie">
+          <option *ngFor="let e of especieOpciones" [value]="e">
+            {{ e }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px">
+          Raza <span class="text-danger">*</span>
+        </label>
+        <input type="text" class="form-control" placeholder="Golden Retriever" [(ngModel)]="raza" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Color </label>
+        <input type="text" class="form-control" placeholder="Dorado" [(ngModel)]="color" />
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Fecha de nacimiento </label>
+        <input type="date" class="form-control" [(ngModel)]="fechaNac" />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-500" style="font-size: 13px"> Peso (kg) </label>
+        <input
+          type="number"
+          class="form-control"
+          placeholder="28.5"
+          step="0.1"
+          [(ngModel)]="peso"
+        />
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label fw-500" style="font-size: 13px">
+        Propietario <span class="text-danger">*</span>
+      </label>
+      <select class="form-select" [(ngModel)]="propietarioId">
+        <option value="">Seleccionar propietario...</option>
+        <option *ngFor="let p of propietarios" [value]="p.id">
+          {{ p.getNombreCompleto() }} — {{ p.dni }}
+        </option>
+      </select>
+    </div>
+
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+      <button class="btn btn-success" style="background-color: #1565c0" (click)="onGuardar()">
+        {{ mascota ? 'Guardar cambios' : 'Registrar mascota' }}
+      </button>
+    </div>
+  </div>
+</div>

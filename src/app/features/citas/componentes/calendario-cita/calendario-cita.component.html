@@ -1,0 +1,85 @@
+<div class="row g-3">
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body p-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <button class="btn btn-outline-secondary btn-sm" (click)="mesAnterior()">
+            ← Anterior
+          </button>
+          <h6 class="fw-bold mb-0 text-capitalize">
+            {{ getMesAnio() }}
+          </h6>
+          <button class="btn btn-outline-secondary btn-sm" (click)="mesSiguiente()">
+            Siguiente →
+          </button>
+        </div>
+
+        <div class="row g-1 mb-1">
+          <div
+            class="col text-center text-muted fw-600"
+            style="font-size: 11px"
+            *ngFor="let d of diasSemana"
+          >
+            {{ d }}
+          </div>
+        </div>
+
+        <div class="row g-1">
+          <div class="col" style="min-width: 14.28%" *ngFor="let dia of dias">
+            <div
+              class="rounded-2 p-1 text-center position-relative"
+              style="min-height: 52px; cursor: pointer"
+              [class.opacity-25]="!dia.esMesActual"
+              [class.bg-primary]="dia.esHoy"
+              [class.text-white]="dia.esHoy"
+              [class.border]="diaSelec?.toDateString() === dia.fecha.toDateString()"
+              [class.border-success]="diaSelec?.toDateString() === dia.fecha.toDateString()"
+              (click)="seleccionarDia(dia)"
+            >
+              <span style="font-size: 13px">{{ dia.numero }}</span>
+
+              <div
+                *ngIf="dia.citas.length > 0 && dia.esMesActual"
+                class="position-absolute bottom-0 start-50 translate-middle-x mb-1"
+              >
+                <span class="badge rounded-pill bg-warning text-dark" style="font-size: 9px">
+                  {{ dia.citas.length }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body p-3">
+        <h6 class="fw-bold mb-3">
+          {{ diaSelec ? (diaSelec | date: 'EEEE dd MMMM' : '' : 'es') : 'Selecciona un día' }}
+        </h6>
+
+        <div
+          class="text-center py-3 text-muted"
+          *ngIf="!diaSelec || citasDiaSeleccionado.length === 0"
+        >
+          <div style="font-size: 32px"></div>
+          <p class="mt-2" style="font-size: 13px">
+            {{ diaSelec ? 'Sin citas este día' : 'Haz clic en un día' }}
+          </p>
+        </div>
+
+        <div
+          *ngFor="let c of citasDiaSeleccionado"
+          class="border-start border-3 border-primary ps-3 mb-3"
+        >
+          <p class="fw-600 mb-0" style="font-size: 13px">{{ c.hora }} — {{ c.tipo }}</p>
+          <p class="text-muted mb-0" style="font-size: 12px">
+            {{ c.motivo }}
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

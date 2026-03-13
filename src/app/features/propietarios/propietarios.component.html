@@ -1,0 +1,39 @@
+<div class="page-content">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold mb-1">Propietarios</h4>
+      <p class="text-muted mb-0" style="font-size: 14px">
+        {{ propietarios.length }} propietarios registrados
+      </p>
+    </div>
+    <button
+      class="btn btn-success"
+      style="background-color: #1565c0"
+      *ngIf="vista === 'lista'"
+      (click)="onNuevo()"
+    >
+      Nuevo propietario
+    </button>
+  </div>
+
+  <app-lista-propietario
+    *ngIf="vista === 'lista'"
+    [propietarios]="propietarios"
+    (editar)="onEditar($event)"
+    (eliminar)="onEliminar($event)"
+  />
+
+  <app-form-propietario
+    *ngIf="vista === 'formulario'"
+    [propietario]="propietarioEditar"
+    (guardado)="onGuardar($event)"
+    (cancelado)="onCancelar()"
+  />
+
+  <app-confirm-dialog
+    [visible]="mostrarConfirm"
+    mensaje="¿Estás seguro de eliminar este propietario?"
+    (confirmado)="onConfirmarEliminar()"
+    (cancelado)="mostrarConfirm = false"
+  />
+</div>

@@ -1,0 +1,119 @@
+<div class="page-content">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h4 class="fw-bold mb-1">Historial Médico</h4>
+      <p class="text-muted mb-0" style="font-size: 14px">
+        {{ registros.length }} registros en total
+      </p>
+    </div>
+    <button
+      class="btn text-white"
+      style="background-color: #1565c0"
+      *ngIf="vista === 'lista'"
+      (click)="onNuevo()"
+    >
+      Nuevo registro
+    </button>
+  </div>
+
+  <app-alert-banner
+    *ngIf="vista === 'lista' && conSeguimiento > 0"
+    tipo="warning"
+    [mensaje]="conSeguimiento + ' registro(s) con seguimiento pendiente'"
+    class="mb-3"
+  />
+
+  <div class="card border-0 shadow-sm" *ngIf="vista === 'lista'">
+    <div class="card-body p-4">
+      <app-lista-historial
+        [registros]="registros"
+        [mascotas]="mascotas"
+        [veterinarios]="veterinarios"
+        (ver)="onVer($event)"
+        (editar)="onEditar($event)"
+        (eliminar)="onEliminar($event)"
+      />
+    </div>
+  </div>
+
+  <app-form-record
+    *ngIf="vista === 'formulario'"
+    [registro]="registroEditar"
+    [mascotas]="mascotas"
+    [veterinarios]="veterinarios"
+    (guardado)="onGuardar($event)"
+    (cancelado)="onVolver()"
+  />
+
+  <div class="card border-0 shadow-sm" *ngIf="vista === 'detalle' && registroDetalle">
+    <div class="card-body p-4">
+      <div class="d-flex align-items-center gap-3 mb-4">
+        <button class="btn btn-outline-secondary btn-sm" (click)="onVolver()">← Volver</button>
+        <h5 class="fw-bold mb-0">Detalle del registro</h5>
+      </div>
+
+      <div class="row g-3">
+        <div class="col-md-6">
+          <p class="text-muted mb-1" style="font-size: 11px">MASCOTA</p>
+          <p class="fw-600">
+            {{ getNombreMascota(registroDetalle.mascotaId) }}
+          </p>
+        </div>
+        <div class="col-md-6">
+          <p class="text-muted mb-1" style="font-size: 11px">VETERINARIO</p>
+          <p class="fw-600">
+            {{ getNombreVeterinario(registroDetalle.veterinarioId) }}
+          </p>
+        </div>
+        <div class="col-md-4">
+          <p class="text-muted mb-1" style="font-size: 11px">FECHA</p>
+          <p class="fw-600">{{ registroDetalle.getFechaTexto() }}</p>
+        </div>
+        <div class="col-md-4">
+          <p class="text-muted mb-1" style="font-size: 11px">PESO</p>
+          <p class="fw-600">{{ registroDetalle.peso }} kg</p>
+        </div>
+        <div class="col-md-4">
+          <p class="text-muted mb-1" style="font-size: 11px">TEMPERATURA</p>
+          <p class="fw-600">{{ registroDetalle.temperatura }} °C</p>
+        </div>
+        <div class="col-12">
+          <p class="text-muted mb-1" style="font-size: 11px">DIAGNÓSTICO</p>
+          <p class="fw-600">{{ registroDetalle.diagnostico }}</p>
+        </div>
+        <div class="col-12">
+          <p class="text-muted mb-1" style="font-size: 11px">TRATAMIENTO</p>
+          <p>{{ registroDetalle.tratamiento }}</p>
+        </div>
+        <div class="col-12" *ngIf="registroDetalle.notas">
+          <p class="text-muted mb-1" style="font-size: 11px">NOTAS</p>
+          <p>{{ registroDetalle.notas }}</p>
+        </div>
+        <div class="col-12" *ngIf="registroDetalle.fechaSeguimiento">
+          <p class="text-muted mb-1" style="font-size: 11px">FECHA DE SEGUIMIENTO</p>
+          <p
+            class="fw-600"
+            [class.text-warning]="registroDetalle.tieneSeguimientoPendiente()"
+            [class.text-success]="!registroDetalle.tieneSeguimientoPendiente()"
+          >
+            {{ registroDetalle.fechaSeguimiento | date: 'dd/MM/yyyy' }}
+            {{ registroDetalle.tieneSeguimientoPendiente() ? ' Pendiente' : 'Completado' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-4">
+        <button class="btn btn-outline-primary" (click)="onEditar(registroDetalle)">
+          Editar registro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <app-confirm-dialog
+    [visible]="mostrarConfirm"
+    mensaje="¿Estás seguro de eliminar este registro médico?"
+    (confirmado)="onConfirmarEliminar()"
+    (cancelado)="mostrarConfirm = false"
+  />
+</div>

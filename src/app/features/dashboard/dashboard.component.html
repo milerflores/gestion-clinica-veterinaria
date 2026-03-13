@@ -1,0 +1,110 @@
+<div class="page-content">
+  <div class="mb-4">
+    <h4 class="fw-bold mb-1" style="font-size: 24px">Dashboard</h4>
+  </div>
+
+  <div class="row g-3 mb-4" *ngIf="estadisticas">
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="background-color: #caddf4">
+        <div class="card-body">
+          <p
+            class="text-muted mb-1 fw-bold fs-6"
+            style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px"
+          >
+            Mascotas registradas
+          </p>
+          <h2 class="fw-bold mb-1" style="color: #1565c0">
+            {{ estadisticas.totalMascotas }}
+          </h2>
+          <small class="text-muted">Total en el sistema</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="background-color: #cee7bf">
+        <div class="card-body">
+          <p
+            class="text-muted mb-1 fw-bold fs-6"
+            style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px"
+          >
+            Propietarios
+          </p>
+          <h2 class="fw-bold mb-1" style="color: #1565c0">
+            {{ estadisticas.totalPropietarios }}
+          </h2>
+          <small class="text-muted">Clientes registrados</small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="background-color: #fedba9">
+        <div class="card-body">
+          <p
+            class="text-muted mb-1 fw-bold fs-6"
+            style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px"
+          >
+            Citas hoy
+          </p>
+          <h2 class="fw-bold mb-1" style="color: #1565c0">
+            {{ estadisticas.citasHoy }}
+          </h2>
+          <small class="text-muted"> {{ estadisticas.citasPendientes }} pendientes </small>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card border-0 shadow-sm h-100" style="background-color: #bde3d8">
+        <div class="card-body">
+          <p
+            class="text-muted mb-1 fw-bold fs-6"
+            style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px"
+          >
+            Esta semana
+          </p>
+          <h2 class="fw-bold mb-1" style="color: #1565c0">
+            {{ estadisticas.citasSemana }}
+          </h2>
+          <small class="text-muted"> {{ estadisticas.citasCompletadas }} completadas </small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card border-0 shadow-sm">
+    <div class="card-body">
+      <h6 class="fw-bold mb-3">Citas de hoy</h6>
+
+      <div class="text-center py-4 text-muted" *ngIf="citasHoy.length === 0">
+        <div style="font-size: 40px"></div>
+        <p class="mt-2">No hay citas programadas para hoy</p>
+      </div>
+
+      <div class="table-responsive" *ngIf="citasHoy.length > 0">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th style="font-size: 12px">HORA</th>
+              <th style="font-size: 12px">MASCOTA</th>
+              <th style="font-size: 12px">PROPIETARIO</th>
+              <th style="font-size: 12px">TIPO</th>
+              <th style="font-size: 12px">VETERINARIO</th>
+              <th style="font-size: 12px">ESTADO</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cita of citasHoy">
+              <td class="fw-500">{{ cita.hora }}</td>
+              <td>{{ getNombreMascota(cita.mascotaId) }}</td>
+              <td>{{ getNombrePropietario(cita.propietarioId) }}</td>
+              <td>{{ cita.tipo }}</td>
+              <td>{{ getNombreVeterinario(cita.veterinarioId) }}</td>
+              <td>
+                <app-badge [texto]="cita.estado | citaEstado" [tipo]="getBadgeTipo(cita.estado)" />
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
